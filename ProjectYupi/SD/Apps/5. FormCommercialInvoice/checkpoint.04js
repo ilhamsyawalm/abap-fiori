@@ -1,0 +1,670 @@
+sap.ui.define(
+  [
+    "sap/m/MessageToast",
+    "sap/m/MessageBox",
+    "sap/ui/core/Fragment",
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator",
+  ],
+  function (
+    MessageToast,
+    MessageBox,
+    Fragment,
+    JSONModel,
+    Filter,
+    FilterOperator,
+  ) {
+    "use strict";
+
+    var _oDialog = null;
+    var _oTargetContext = null;
+    var _oODataModel = null;
+    var _oEditFlow = null;
+
+    var FALLBACK_SERVICE_NAMESPACE =
+      "com.sap.gateway.srvd.zyupi_sd_sd_cii.v0001";
+
+    function _getServiceNamespace(oModel) {
+      try {
+        var oMetaModel = oModel && oModel.getMetaModel && oModel.getMetaModel();
+        var oMetaData =
+          oMetaModel && oMetaModel.getData && oMetaModel.getData();
+        if (oMetaData) {
+          var aKeys = Object.keys(oMetaData);
+          for (var i = 0; i < aKeys.length; i++) {
+            var sKey = aKeys[i];
+            if (sKey && sKey.indexOf(".") > -1 && !sKey.startsWith("$")) {
+              return sKey.substring(0, sKey.lastIndexOf("."));
+            }
+          }
+        }
+      } catch (e) {
+        // Gunakan fallback jika MetaModel belum tersedia
+      }
+      return FALLBACK_SERVICE_NAMESPACE;
+    }
+
+    function _stripLeadingZeros(vVal) {
+      var sTrimmed = _safeStr(vVal).trim();
+      if (!sTrimmed) {
+        return "";
+      }
+      var sStripped = sTrimmed.replace(/^0+/, "");
+      return sStripped !== "" ? sStripped : "0";
+    }
+
+    function _padLeftZeros(vVal, iLen) {
+      var sTrimmed = _safeStr(vVal).trim();
+      if (!sTrimmed) {
+        return "";
+      }
+      var sNoZero = _stripLeadingZeros(sTrimmed);
+      if (typeof iLen === "number" && iLen > 0) {
+        return sNoZero.padStart(iLen, "0").slice(-iLen);
+      }
+      return sNoZero;
+    }
+
+    function _safeStr(vVal) {
+      return vVal === null || vVal === undefined ? "" : String(vVal);
+    }
+
+    function _maxLen(vVal, iMax) {
+      var sTrimmed = _safeStr(vVal).trim();
+      if (typeof iMax !== "number" || iMax < 0) {
+        return sTrimmed;
+      }
+      return sTrimmed.length > iMax ? sTrimmed.substring(0, iMax) : sTrimmed;
+    }
+
+    function _toDecimalStr(vVal, iScale) {
+      var nNum = Number(vVal);
+      if (isNaN(nNum)) {
+        nNum = 0;
+      }
+      if (typeof iScale === "number" && iScale >= 0) {
+        return nNum.toFixed(iScale);
+      }
+      return String(nNum);
+    }
+
+    // OData V4 Edm.Date: kembalikan "YYYY-MM-DD" jika valid, atau null jika kosong/invalid
+    function _formatDats(vDate) {
+      if (!vDate) {
+        return null;
+      }
+      var oDate = vDate instanceof Date ? vDate : new Date(vDate);
+      if (isNaN(oDate.getTime())) {
+        return null;
+      }
+      var sYear = String(oDate.getFullYear());
+      var sMonth = String(oDate.getMonth() + 1).padStart(2, "0");
+      var sDay = String(oDate.getDate()).padStart(2, "0");
+      return sYear + "-" + sMonth + "-" + sDay;
+    }
+
+    // Sesuai tipe abap.numc(4): 0010, 0020, dst.
+    function _toNumc4(iIndex) {
+      return String((iIndex + 1) * 10).padStart(4, "0");
+    }
+
+    function _buildParameterValues(oData, sProcessType) {
+      var sDocIndo = _maxLen(oData.zdoc_number_ci_indo, 10);
+      var sProcess = _maxLen(sProcessType || "C", 1);
+      var aItems = Array.isArray(oData.items) ? oData.items : [];
+
+      var aDeepItems = aItems.map(function (oItem, iIdx) {
+        return {
+          zdoc_number_ci_indo: sDocIndo,
+          zdoc_number_ci_indo_item: _toNumc4(iIdx),
+          zdelivery_number: _maxLen(oItem.Delivery, 10),
+          zdelivery_item: _maxLen(oItem.DeliveryItem, 6),
+          zproduct: _maxLen(oItem.Product, 18),
+          zproduct_desc: _maxLen(oItem.ProductDesc, 60),
+          zquantity: _toDecimalStr(oItem.Quantity, 3),
+          zbaseunit: _maxLen(oItem.UoM, 3),
+          zcif_int_price: _toDecimalStr(oItem.CIFInt),
+          zfob_int_price: _toDecimalStr(oItem.FOBInt),
+          zcif_indo_price: _toDecimalStr(oItem.CIFIndo),
+          zfob_indo_price: _toDecimalStr(oItem.FOBIndo),
+          zcurrency: _maxLen(oItem.Currency, 5),
+          zref_po_country: _maxLen(oItem.POCountry, 10),
+          zconsealtara: _maxLen(oItem.ConSealTara, 20),
+        };
+      });
+
+      return [
+        { name: "zdoc_number_ci_indo", value: sDocIndo },
+        { name: "zdoc_date_ci_indo", value: _formatDats(oData.DocumentDate) },
+        {
+          name: "zdoc_number_ci_int",
+          value: _maxLen(oData.zdoc_number_ci_int, 10),
+        },
+        { name: "zsoldtoparty", value: _padLeftZeros(oData.soldToParty, 10) },
+        { name: "zshiptoparty", value: _padLeftZeros(oData.shipToParty, 10) },
+        { name: "zcont_type", value: _maxLen(oData.cont_type, 40) },
+        { name: "zcont_seal_1", value: _maxLen(oData.cont1, 500) },
+        { name: "zcont_seal_2", value: _maxLen(oData.cont2, 500) },
+        { name: "zheader_note", value: _maxLen(oData.header, 500) },
+        { name: "zfooter_note", value: _maxLen(oData.footer, 500) },
+        { name: "zfooter_note_pl", value: _maxLen(oData.footerPL, 500) },
+        { name: "zprocess", value: sProcess },
+        { name: "zuuid", value: _maxLen(oData.uuid, 50) },
+        { name: "_Items", value: aDeepItems },
+      ];
+    }
+
+    function _extractErrorMessage(oError) {
+      if (!oError) {
+        return "Failed to call the createData action.";
+      }
+      if (oError.error && oError.error.message) {
+        return oError.error.message;
+      }
+      return oError.message || "Failed to call the createData action.";
+    }
+
+    var oPopupController = {
+      onDeleteSelectedDeliveries: function () {
+        var oTable =
+          Fragment.byId(
+            _oDialog && _oDialog.getId()
+              ? _oDialog.getId().replace(/--customDialog$/, "")
+              : undefined,
+            "itemsTable",
+          ) ||
+          (_oDialog && _oDialog.byId && _oDialog.byId("itemsTable"));
+
+        if (!oTable) {
+          MessageBox.error("Data item not found.");
+          return;
+        }
+
+        var aSelectedContexts =
+          oTable.getSelectedContexts("popupModel") ||
+          oTable.getSelectedContexts() ||
+          [];
+        if (aSelectedContexts.length === 0) {
+          MessageToast.show("Select at least one row of data first.");
+          return;
+        }
+
+        // Kumpulkan seluruh nomor Delivery dari baris-baris yang di-tick
+        var oDeliveriesToRemove = new Set();
+        aSelectedContexts.forEach(function (oCtx) {
+          var oRowData = oCtx.getObject();
+          var sDeliv = _safeStr(oRowData && oRowData.Delivery).trim();
+          if (sDeliv) {
+            oDeliveriesToRemove.add(sDeliv);
+          }
+        });
+
+        if (oDeliveriesToRemove.size === 0) {
+          MessageToast.show("The Delivery Document for the selected row is empty..");
+          return;
+        }
+
+        var oPopupModel = _oDialog.getModel("popupModel");
+        var aCurrentItems = Array.isArray(oPopupModel.getProperty("/items"))
+          ? oPopupModel.getProperty("/items")
+          : [];
+
+        // Hapus SEMUA item yang Delivery-nya ada di oDeliveriesToRemove
+        var aRemainingItems = aCurrentItems.filter(function (oItem) {
+          var sItemDeliv = _safeStr(oItem && oItem.Delivery).trim();
+          return !oDeliveriesToRemove.has(sItemDeliv);
+        });
+
+        var iRemovedCount = aCurrentItems.length - aRemainingItems.length;
+
+        oPopupModel.setProperty("/items", aRemainingItems);
+        oTable.removeSelections(true);
+
+        MessageToast.show(
+          iRemovedCount +
+            " item from Delivery (" +
+            Array.from(oDeliveriesToRemove).join(", ") +
+            ") removed from the list.",
+        );
+      },
+
+      onSaveCustomPopup: async function () {
+        var oModel = _oDialog && _oDialog.getModel("popupModel");
+        var oData = oModel ? oModel.getData() : {};
+
+        if (!Array.isArray(oData.items) || oData.items.length === 0) {
+          MessageBox.error("Document does not have any items.");
+          return;
+        }
+
+        if (!_oODataModel || !_oTargetContext || !_oEditFlow) {
+          MessageBox.error(
+            "Context, EditFlow, or OData model not found.",
+          );
+          return;
+        }
+
+        var sNamespace = _getServiceNamespace(_oODataModel);
+        var sActionName = sNamespace + ".processData";
+        var aParameterValues = _buildParameterValues(oData, "C");
+
+        _oDialog.setBusy(true);
+        try {
+          await _oEditFlow.invokeAction(sActionName, {
+            contexts: _oTargetContext,
+            model: _oODataModel,
+            parameterValues: aParameterValues,
+            skipParameterDialog: true,
+          });
+
+          _oDialog.setBusy(false);
+          MessageToast.show("Document successfully created.");
+          _oODataModel.refresh();
+          _oDialog.close();
+        } catch (oError) {
+          _oDialog.setBusy(false);
+          console.error("Error invoke Action processData", oError);
+          // Tidak perlu MessageBox.error lagi karena error dari RAP sudah ditampilkan oleh Fiori Elements
+        }
+      },
+
+      onDeleteCustomPopup: function () {
+        var oModel = _oDialog && _oDialog.getModel("popupModel");
+        var oData = oModel ? oModel.getData() : {};
+
+        if (!_oODataModel || !_oTargetContext || !_oEditFlow) {
+          MessageBox.error(
+            "Context, EditFlow, or OData model not found.",
+          );
+          return;
+        }
+
+        MessageBox.confirm("Are you sure you want to delete this data ?", {
+          title: "Are you Sure ?",
+          actions: [MessageBox.Action.YES, MessageBox.Action.NO],
+          emphasizedAction: MessageBox.Action.NO,
+          onClose: async function (sAction) {
+            if (sAction !== MessageBox.Action.YES) {
+              return;
+            }
+
+            var sNamespace = _getServiceNamespace(_oODataModel);
+            var sActionName = sNamespace + ".processData";
+            var aParameterValues = _buildParameterValues(oData, "D");
+            console.log(sNamespace)
+            _oDialog.setBusy(true);
+            try {
+              await _oEditFlow.invokeAction(sActionName, {
+                contexts: _oTargetContext,
+                model: _oODataModel,
+                parameterValues: aParameterValues,
+                skipParameterDialog: true,
+              });
+
+              _oDialog.setBusy(false);
+              MessageToast.show("Data successfully deleted.");
+              _oODataModel.refresh();
+              _oDialog.close();
+            } catch (oError) {
+              _oDialog.setBusy(false);
+              console.error(
+                "Error invoke Action processData",
+                oError,
+              );
+              MessageBox.error(_extractErrorMessage(oError));
+            }
+          },
+        });
+      },
+
+      onCloseCustomPopup: function () {
+        if (_oDialog) {
+          _oDialog.close();
+        }
+      },
+    };
+
+    function _buildOrFilter(aFilters) {
+      if (!aFilters || aFilters.length === 0) {
+        return null;
+      }
+      return aFilters.length > 1
+        ? new Filter({ filters: aFilters, and: false })
+        : aFilters[0];
+    }
+
+    function _hasValue(vVal) {
+      if (vVal === null || vVal === undefined) {
+        return false;
+      }
+      if (typeof vVal === "string") {
+        return vVal.trim() !== "";
+      }
+      return true;
+    }
+
+    function _pickFirstValue(aSources, aFieldNames, vDefault) {
+      for (var i = 0; i < aSources.length; i++) {
+        var oSrc = aSources[i];
+        if (!oSrc) {
+          continue;
+        }
+        for (var j = 0; j < aFieldNames.length; j++) {
+          var vVal = oSrc[aFieldNames[j]];
+          if (_hasValue(vVal)) {
+            return vVal;
+          }
+        }
+      }
+      return vDefault !== undefined ? vDefault : "";
+    }
+
+    return {
+      ProcessDoc: function (oContext, aSelectedContexts) {
+        var that = this;
+
+        if (!aSelectedContexts || aSelectedContexts.length === 0) {
+          MessageToast.show("Please select at least one row first !");
+          return;
+        }
+
+        _oODataModel =
+          (that &&
+            that.getExtensionAPI &&
+            that.getExtensionAPI().getModel &&
+            that.getExtensionAPI().getModel()) ||
+          aSelectedContexts[0].getModel();
+        _oTargetContext = aSelectedContexts[0];
+        _oEditFlow =
+          (that && that.editFlow) ||
+          (that &&
+            that.getExtensionAPI &&
+            that.getExtensionAPI().getEditFlow &&
+            that.getExtensionAPI().getEditFlow()) ||
+          null;
+        var oODataModel = _oODataModel;
+
+        var aRequestPromises = aSelectedContexts.map(function (oCtx) {
+          return oCtx.requestObject().catch(function () {
+            return oCtx.getObject();
+          });
+        });
+
+        Promise.all(aRequestPromises)
+          .then(function (aRows) {
+            var aRowFilters = aRows
+              .map(function (oRow) {
+                var sDocNum = _safeStr(oRow.zdoc_number_ci_indo).trim();
+                var sDelivNum = _safeStr(oRow.zdeliverydocument).trim();
+
+                if (sDocNum) {
+                  return new Filter(
+                    "zdoc_number_ci_indo",
+                    FilterOperator.EQ,
+                    sDocNum,
+                  );
+                }
+                if (sDelivNum) {
+                  return new Filter(
+                    "DeliveryDocument",
+                    FilterOperator.EQ,
+                    sDelivNum,
+                  );
+                }
+                return null;
+              })
+              .filter(Boolean);
+
+            var oCombinedFilter = _buildOrFilter(aRowFilters);
+
+            var oItemBinding = oODataModel.bindList(
+              "/zyupi_sd_i_itemchoose",
+              null,
+              null,
+              oCombinedFilter,
+            );
+              console.log(oItemBinding)
+            return oItemBinding
+              .requestContexts(0, 1000)
+              .then(function (aItemContexts) {
+                return Promise.all(
+                  aItemContexts.map(function (oItemCtx) {
+                    return oItemCtx.requestObject();
+                  }),
+                );
+              })
+
+              .then(function (aCdsItems) {
+                var aSafeCdsItems = Array.isArray(aCdsItems) ? aCdsItems : [];
+                // 1. Petakan delivery/dokumen mana saja yang benar-benar mengembalikan item
+                var oDelivsWithItems = new Set();
+                var oDocsWithItems = new Set();
+                aSafeCdsItems.forEach(function (oItem) {
+                  var sItemDeliv = _safeStr(
+                    oItem && (oItem.DeliveryDocument || oItem.zdeliverydocument),
+                  ).trim();
+                  var sItemDoc = _safeStr(
+                    oItem && oItem.zdoc_number_ci_indo,
+                  ).trim();
+                  if (sItemDeliv) {
+                    oDelivsWithItems.add(sItemDeliv);
+                  }
+                  if (sItemDoc) {
+                    oDocsWithItems.add(sItemDoc);
+                  }
+                });
+                // 2. Cek setiap baris yang di-tick apakah punya item
+                var aMissingLabels = [];
+                aRows.forEach(function (oRow, iIdx) {
+                  var sDocNum = _safeStr(
+                    oRow && oRow.zdoc_number_ci_indo,
+                  ).trim();
+                  var sDelivNum = _safeStr(
+                    oRow && (oRow.DeliveryDocument || oRow.zdeliverydocument),
+                  ).trim();
+                  var bHasItem = false;
+                  if (sDocNum && oDocsWithItems.has(sDocNum)) {
+                    bHasItem = true;
+                  } else if (sDelivNum && oDelivsWithItems.has(sDelivNum)) {
+                    bHasItem = true;
+                  }
+                  if (!bHasItem) {
+                    var sLabel =
+                      sDelivNum || sDocNum || "Row-" + (iIdx + 1);
+                    if (sDocNum && sDelivNum) {
+                      sLabel = sDelivNum + " (Doc: " + sDocNum + ")";
+                    }
+                    if (aMissingLabels.indexOf(sLabel) === -1) {
+                      aMissingLabels.push(sLabel);
+                    }
+                  }
+                });
+                // Jika ada minimal 1 baris yang dicentang tidak punya item -> tampilkan info
+                if (aMissingLabels.length > 0) {
+                  MessageBox.warning(
+                    "Data that contains no items :\n- " +
+                      aMissingLabels.join("\n- "),
+                  );
+                  return;
+                }
+                if (aSafeCdsItems.length === 0) {
+                  MessageBox.warning(
+                    "No item data found from the query.",
+                  );
+                  return;
+                }
+
+                var oUniqueShipTo = new Set(
+                  aCdsItems
+                    .map(function (oItem) {
+                      return _safeStr(
+                        oItem.shipToParty || oItem.shiptoparty,
+                      ).trim();
+                    })
+                    .filter(Boolean),
+                );
+
+                if (oUniqueShipTo.size > 1) {
+                  MessageBox.warning(
+                    "Data can only be processed if the Ship-To Party is the same.",
+                  );
+                  return;
+                }
+
+                var oUniqueDocTo = new Set(
+                  aCdsItems
+                    .map(function (oItem) {
+                      return _safeStr(oItem.zdoc_number_ci_indo).trim();
+                    })
+                    .filter(Boolean),
+                );
+
+                if (oUniqueDocTo.size > 1) {
+                  MessageBox.warning(
+                    "Data can only be processed if it comes from the same document.",
+                  );
+                  return;
+                }
+                console.log(aCdsItems);
+                var aItemsData = aCdsItems.map(function (oItem) {
+                  return {
+                    Delivery: oItem.DeliveryDocument || "",
+                    DeliveryItem: oItem.DeliveryDocumentItem || "",
+                    Product: oItem.Product || "",
+                    ProductDesc: oItem.DeliveryDocumentItemText || "",
+                    Quantity: oItem.OriginalDeliveryQuantity || "0.00",
+                    UoM: oItem.BaseUnit || "",
+                    Currency: oItem.TransactionCurrency || "",
+                    CIFInt: oItem.zcif_int_price || "0.00",
+                    FOBInt: oItem.zfob_int_price || "0.00",
+                    CIFIndo: oItem.zcif_indo_price || "0.00",
+                    FOBIndo: oItem.zfob_indo_price || "0.00",
+                    POCountry: oItem.YY1_ReferenceDocument_DLI || "",
+                    ConSealTara: oItem.zconsealtara || "",
+                  };
+                });
+
+                var aPrioritizedItems = aCdsItems.slice().sort(function (a, b) {
+                  var aHasDoc = _hasValue(a && a.zdoc_number_ci_indo) ? 0 : 1;
+                  var bHasDoc = _hasValue(b && b.zdoc_number_ci_indo) ? 0 : 1;
+                  return aHasDoc - bHasDoc;
+                });
+
+                var sDocDate = _pickFirstValue(
+                  aPrioritizedItems,
+                  ["zdoc_date_ci_indo", "DocumentDate"],
+                  null,
+                );
+                var oParsedDate = null;
+                if (sDocDate) {
+                  var oTmpDate = new Date(sDocDate);
+                  if (!isNaN(oTmpDate.getTime())) {
+                    oParsedDate = oTmpDate;
+                  }
+                }
+
+                var oData = {
+                  zdoc_number_ci_indo: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zdoc_number_ci_indo"],
+                    "",
+                  ),
+                  DocumentDate: oParsedDate,
+                  zdoc_number_ci_int: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zdoc_number_ci_int"],
+                    "",
+                  ),
+                  soldToParty: _stripLeadingZeros(
+                    _pickFirstValue(
+                      aPrioritizedItems,
+                      ["soldToParty", "SoldToParty", "soldtoparty"],
+                      "",
+                    ),
+                  ),
+                  shipToParty: _stripLeadingZeros(
+                    _pickFirstValue(
+                      aPrioritizedItems,
+                      ["shipToParty", "ShipToParty", "shiptoparty"],
+                      "",
+                    ),
+                  ),
+                  cont_type: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zcont_type", "cont_type"],
+                    "",
+                  ),
+                  cont1: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zcont_seal_1", "cont1"],
+                    "",
+                  ),
+                  cont2: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zcont_seal_2", "cont2"],
+                    "",
+                  ),
+                  header: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zheader_note", "header"],
+                    "",
+                  ),
+                  footer: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zfooter_note", "footer"],
+                    "",
+                  ),
+                  footerPL: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zfooter_note_pl", "footerPL"],
+                    "",
+                  ),
+                  uuid: _pickFirstValue(
+                    aPrioritizedItems,
+                    ["zuuid", "uuid"],
+                    "",
+                  ),
+                  items: aItemsData,
+                };
+                console.log(oData);
+                var oView =
+                  that && that.getRouting && that.getRouting().getView
+                    ? that.getRouting().getView()
+                    : null;
+
+                if (!_oDialog) {
+                  Fragment.load({
+                    id: oView ? oView.getId() : undefined,
+                    name: "commerialinvoiceinternational.commerialinvoiceinternational.ext.Fragment.CustomPopup",
+                    controller: oPopupController,
+                  })
+                    .then(function (oDialog) {
+                      _oDialog = oDialog;
+                      if (oView && oView.addDependent) {
+                        oView.addDependent(_oDialog);
+                      }
+                      _oDialog.setModel(new JSONModel(oData), "popupModel");
+                      _oDialog.open();
+                    })
+                    .catch(function (oError) {
+                      console.error("Failed to load popup:", oError);
+                      MessageBox.error(
+                        "Failed to open popup: " +
+                          ((oError && oError.message) || ""),
+                      );
+                    });
+                } else {
+                  _oDialog.setModel(new JSONModel(oData), "popupModel");
+                  _oDialog.open();
+                }
+              });
+          })
+          .catch(function (oError) {
+            console.error("Failed to retrieve OData V4 data :", oError);
+            MessageBox.error("An error occurred while retrieving the detail data.");
+          });
+      },
+    };
+  },
+);
