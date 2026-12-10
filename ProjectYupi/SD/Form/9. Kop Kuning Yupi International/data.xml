@@ -41,6 +41,9 @@
         <headernote>Please handle with care.</headernote>
         <footernote>Thank you for your business.</footernote>
         <grandtotal>1500.00</grandtotal>
+        <fob>4200.00</fob>
+        <pfi>350.00</pfi>
+        <cif>5000.00</cif>        
 
         <ItemNode>
             <Item>

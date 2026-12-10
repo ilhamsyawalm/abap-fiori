@@ -4,7 +4,7 @@
     <CommercialInvoice>CI-2026-0001</CommercialInvoice>
     <CommercialInvoiceDate>2026-11-15</CommercialInvoiceDate>
     <Container>40HC</Container>
-    <ConSealTara>SEAL123 / TARA001</ConSealTara>
+    <ConSealTara>SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001, SEAL123 / TARA001</ConSealTara>
     <ponumber>PO-2026-001</ponumber>
 
     <soldname>ABC Manufacturing Indonesia</soldname>
@@ -41,6 +41,9 @@
     <headernote>Please handle with care.</headernote>
     <footernote>Thank you for your business.</footernote>
     <grandtotal>50201500.00</grandtotal>
+    <fob>4200.00</fob>
+    <pfi>350.00</pfi>
+    <cif>5000.00</cif>
 
     <ItemNode>
       <Item>
@@ -118,7 +121,7 @@
       <Item>
         <NoItems>9</NoItems>
         <product>MAT-001</product>
-        <productDesc>Product A - Premium Quality</productDesc>
+        <productDesc>YP ICED COLA OIL DB SCH 12X12X15 MKR TH</productDesc>
         <packing>Carton</packing>
         <qty>10</qty>
         <price>100.00</price>
@@ -127,8 +130,8 @@
       <Item>
         <NoItems>10</NoItems>
         <product>MAT-002</product>
-        <productDesc>Product B - Standard Quality</productDesc>
-        <packing>Carton</packing>
+        <productDesc>YP ICED COLA OIL DB SCH 12X12X15 MKR TH</productDesc>
+        <packing>20 X 20 TESTING</packing>
         <qty>5</qty>
         <price>100.00</price>
         <total>500.00</total>

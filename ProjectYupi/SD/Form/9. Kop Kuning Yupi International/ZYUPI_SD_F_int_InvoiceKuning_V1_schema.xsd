@@ -46,6 +46,9 @@
                             <xs:element name="headernote" type="xs:string" />
                             <xs:element name="footernote" type="xs:string" />
                             <xs:element name="grandtotal" type="xs:decimal" />
+                            <xs:element name="fob" type="xs:decimal" />
+                            <xs:element name="pfi" type="xs:decimal" />                            
+                            <xs:element name="cif" type="xs:decimal" />
 
                             <xs:element name="ItemNode">
                                 <xs:complexType>
