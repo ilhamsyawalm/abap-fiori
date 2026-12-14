@@ -37,8 +37,8 @@
 
         <!-- Terms & Totals -->
         <totalqtycarton>150</totalqtycarton>
-        <totalgrossweight>1500.50</totalgrossweight>
-        <totalnetweight>1420.00</totalnetweight>
+        <totalgrossweight>1500.534</totalgrossweight>
+        <totalnetweight>1420.012</totalnetweight>
         <currency>USD</currency>
         <shipterms>FOB JAKARTA</shipterms>
         <payterms>T/T 30 DAYS</payterms>
@@ -59,15 +59,15 @@
                 <NoItems>1</NoItems>
                 <divtext>Produk Kemasan A</divtext>
                 <qtyincarton>100</qtyincarton>
-                <grossweight>1000.00</grossweight>
-                <netweight>950.00</netweight>
+                <grossweight>1000.058</grossweight>
+                <netweight>950.016</netweight>
             </Item>
             <Item>
                 <NoItems>2</NoItems>
                 <divtext>Produk Kemasan B</divtext>
                 <qtyincarton>50</qtyincarton>
-                <grossweight>500.50</grossweight>
-                <netweight>470.00</netweight>
+                <grossweight>500.518</grossweight>
+                <netweight>470.028</netweight>
             </Item>
         </ItemNode>
     </HeaderNode>

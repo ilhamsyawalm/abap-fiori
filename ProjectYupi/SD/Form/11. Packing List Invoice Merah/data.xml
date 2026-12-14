@@ -37,7 +37,7 @@
 
         <!-- Terms & Summaries -->
         <totalqtycarton>150.00</totalqtycarton>
-        <totalgrossweight>2500.50</totalgrossweight>
+        <totalgrossweight>2500.537</totalgrossweight>
         <totalnetweight>2350.00</totalnetweight>
         <currency>USD</currency>
         <shipterms>FOB</shipterms>
@@ -56,7 +56,7 @@
                 <packing>Carton Box</packing>
                 <proddate>02/27/2026</proddate>
                 <expdate>07/25/2026</expdate>
-                <grossweight>800.00</grossweight>
+                <grossweight>800.026</grossweight>
                 <netweight>750.00</netweight>
             </Item>
             <Item>
@@ -67,7 +67,7 @@
                 <packing>Carton Box</packing>
                 <proddate>02/27/2026</proddate>
                 <expdate>05/17/2025</expdate>
-                <grossweight>1700.50</grossweight>
+                <grossweight>1700.508</grossweight>
                 <netweight>1600.00</netweight>
             </Item>
         </ItemNode>
