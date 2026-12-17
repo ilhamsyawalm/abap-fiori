@@ -24,7 +24,7 @@
         <NumberOfSchedulingAgreements>0</NumberOfSchedulingAgreements>
         <ProposedDeliveryRoute />
         <ProposedDeliveryRouteName />
-        <PurchaseOrderByCustomer>Automation 29/09</PurchaseOrderByCustomer>
+        <PurchaseOrderByCustomer>Automation 29/09, Automation 29/09, Automation 29/09, Automation 29/09, Automation 29/09, Automation 29/09, Automation 29/09, Automation 29/09</PurchaseOrderByCustomer>
         <ReferenceSDDocument>TH14000050</ReferenceSDDocument>
         <ReferenceSDDocumentDate>2026-09-29T00:00:00</ReferenceSDDocumentDate>
         <ShippingCondition>01</ShippingCondition>
@@ -448,7 +448,7 @@
         <SoldToPartyNode>
             <AddressID>1610</AddressID>
             <AddressLine1Text>Company</AddressLine1Text>
-            <AddressLine2Text>SINO-PACIFIC TRADING CO., LTD</AddressLine2Text>
+            <AddressLine2Text>SINO-PACIFIC TRADING CO., LTD wo te sang fu liu ci test123540989123</AddressLine2Text>
             <AddressLine3Text>Bangkok</AddressLine3Text>
             <AddressLine4Text>Thailand</AddressLine4Text>
             <AddressLine5Text>122/2-3 122/2-3 Nonsi Rd., Chongnonsi, Yannawa</AddressLine5Text>
@@ -460,7 +460,7 @@
             <Customer>2210073</Customer>
             <DeliveryDocument>PS30000475</DeliveryDocument>
             <Language>EN</Language>
-            <PartnerFullName>SINO-PACIFIC TRADING CO., LTD</PartnerFullName>
+            <PartnerFullName>SINO-PACIFIC TRADING CO., LTD wo te sang fu liu ci test123540989123</PartnerFullName>
             <PartnerFunction>SP</PartnerFunction>
             <PartnerFunctionName>Sold-to Party</PartnerFunctionName>
             <Personnel>00000000</Personnel>
