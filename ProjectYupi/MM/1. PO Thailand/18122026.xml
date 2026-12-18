@@ -1,0 +1,585 @@
+<Form xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/">
+    <PurchaseOrderNode>
+        <AddressLine1>Bangkok</AddressLine1>
+        <AddressLine2 />
+        <AddressLine3 />
+        <AddressLine4 />
+        <AddressLine5 />
+        <AddressLine6 />
+        <AddressLine7 />
+        <AddressLine8 />
+        <CashDiscount1Days>30</CashDiscount1Days>
+        <CashDiscount1Percent>0.000</CashDiscount1Percent>
+        <CashDiscount2Days>0</CashDiscount2Days>
+        <CashDiscount2Percent>0.000</CashDiscount2Percent>
+        <CompanyCode>30TH</CompanyCode>
+        <CompanyCodeAddressID>3160</CompanyCodeAddressID>
+        <CompanyCodeCountry>TH</CompanyCodeCountry>
+        <CorrespncExternalReference />
+        <CorrespncInternalReference />
+        <CountryRegOfSalesTaxIDNumber>TH</CountryRegOfSalesTaxIDNumber>
+        <CreatedByUser>CB9980000480</CreatedByUser>
+        <CreatedByUserName>Kamonalte Man</CreatedByUserName>
+        <Currency>THB</Currency>
+        <CurrencyText>Thailand Baht</CurrencyText>
+        <ExchangeRate>1.00000</ExchangeRate>
+        <IncotermsClassification />
+        <IncotermsClassificationName />
+        <IncotermsLocation1 />
+        <IncotermsLocation2 />
+        <IncotermsTransferLcation />
+        <IncotermsVersion />
+        <IncotermsVersionName>No Version</IncotermsVersionName>
+        <IsDraftPreview>false</IsDraftPreview>
+        <IsHierarchyPresent />
+        <IsIntrastatReportingExcluded />
+        <IsIntrastatReportingRelevant />
+        <IsItemPresent>true</IsItemPresent>
+        <IsLimitItemPresent>false</IsLimitItemPresent>
+        <Language>EN</Language>
+        <NetAmountIsToBePrinted>true</NetAmountIsToBePrinted>
+        <NetPaymentDays>0</NetPaymentDays>
+        <Outputtypeidentifier />
+        <PaymentTerms>1030</PaymentTerms>
+        <PaymentTermsName>within 30 days Due net</PaymentTermsName>
+        <PricingProcedure>ZTH001</PricingProcedure>
+        <PurchaseOrder>4900000005</PurchaseOrder>
+        <PurchaseOrderChangeFlag />
+        <PurchaseOrderDate>2026-12-18T00:00:00</PurchaseOrderDate>
+        <PurchaseOrderNetAmount>1000000.00</PurchaseOrderNetAmount>
+        <PurchasingDocumentCondition>1000000358</PurchasingDocumentCondition>
+        <PurchasingGroup>TH1</PurchasingGroup>
+        <ShippingType />
+        <ShippingTypeDescription />
+        <Supplier>SP0001</Supplier>
+        <SupplierPhoneNumber />
+        <SupplierRespSalesPersonName>EUT</SupplierRespSalesPersonName>
+        <VATRegistrationNumber>0101234567890</VATRegistrationNumber>
+        <YY1_ApprovedDateTime_PDH>20261218022751.3674070</YY1_ApprovedDateTime_PDH>
+        <YY1_ApprovedDateTime_PDHF>3</YY1_ApprovedDateTime_PDHF>
+        <YY1_InvoicingPartyCoun_PDH>Thailand</YY1_InvoicingPartyCoun_PDH>
+        <YY1_InvoicingPartyCoun_PDHF>3</YY1_InvoicingPartyCoun_PDHF>
+        <YY1_OrderingAddressCou_PDH>Thailand</YY1_OrderingAddressCou_PDH>
+        <YY1_OrderingAddressCou_PDHF>3</YY1_OrderingAddressCou_PDHF>
+        <YY1_SupplierCountry_PDH>Thailand</YY1_SupplierCountry_PDH>
+        <YY1_SupplierCountry_PDHF>3</YY1_SupplierCountry_PDHF>
+        <YY1_TaxIDBillTo_PDH>1234567890000</YY1_TaxIDBillTo_PDH>
+        <YY1_TaxIDBillTo_PDHF>3</YY1_TaxIDBillTo_PDHF>
+        <YY1_TaxIDSupplier_PDH>1234567890000</YY1_TaxIDSupplier_PDH>
+        <YY1_TaxIDSupplier_PDHF>3</YY1_TaxIDSupplier_PDHF>
+        <YY1_street1_delv_PDH />
+        <YY1_street1_delv_PDHF>3</YY1_street1_delv_PDHF>
+        <YY1_zapprov_delv2_PDH />
+        <YY1_zapprov_delv2_PDHF>3</YY1_zapprov_delv2_PDHF>
+        <YY1_zapprov_delv_PDH>Sarawut Dus</YY1_zapprov_delv_PDH>
+        <YY1_zapprov_delv_PDHF>3</YY1_zapprov_delv_PDHF>
+        <YY1_zcomp_name_PDH />
+        <YY1_zcomp_name_PDHF>3</YY1_zcomp_name_PDHF>
+        <YY1_zcountry_delv_PDH>Thailand</YY1_zcountry_delv_PDH>
+        <YY1_zcountry_delv_PDHF>3</YY1_zcountry_delv_PDHF>
+        <YY1_zfax_delv_PDH />
+        <YY1_zfax_delv_PDHF>3</YY1_zfax_delv_PDHF>
+        <YY1_zfax_po_h_PDH />
+        <YY1_zfax_po_h_PDHF>3</YY1_zfax_po_h_PDHF>
+        <YY1_zpostal_delv_PDH />
+        <YY1_zpostal_delv_PDHF>3</YY1_zpostal_delv_PDHF>
+        <YY1_zpr_po_PDH>1220000001</YY1_zpr_po_PDH>
+        <YY1_zpr_po_PDHF>3</YY1_zpr_po_PDHF>
+        <YY1_zsales_po_PDH>EUT</YY1_zsales_po_PDH>
+        <YY1_zsales_po_PDHF>3</YY1_zsales_po_PDHF>
+        <YY1_zstreet2_delv_PDH />
+        <YY1_zstreet2_delv_PDHF>3</YY1_zstreet2_delv_PDHF>
+        <YY1_zstreet3_delv_PDH />
+        <YY1_zstreet3_delv_PDHF>3</YY1_zstreet3_delv_PDHF>
+        <YY1_zstreet4_delv_PDH />
+        <YY1_zstreet4_delv_PDHF>3</YY1_zstreet4_delv_PDHF>
+        <YY1_zstreet5_delv_PDH />
+        <YY1_zstreet5_delv_PDHF>3</YY1_zstreet5_delv_PDHF>
+        <YY1_ztelp_delv_PDH />
+        <YY1_ztelp_delv_PDHF>3</YY1_ztelp_delv_PDHF>
+        <InvoicingPartner>
+            <AddressLine1>Company</AddressLine1>
+            <AddressLine2>Supplier Thailand EUT</AddressLine2>
+            <AddressLine3>944 Rama 4</AddressLine3>
+            <AddressLine4>Bangkok, KrungThep Mahanakorn</AddressLine4>
+            <AddressLine5>10130</AddressLine5>
+            <AddressLine6 />
+            <AddressLine7 />
+            <AddressLine8 />
+            <EmailAddress>kamolnate.man@yupigroup.com</EmailAddress>
+            <Fax />
+            <PartnerName>Supplier Thailand EUT</PartnerName>
+            <PartnerNumber>SP0001</PartnerNumber>
+            <TelephoneNumber />
+        </InvoicingPartner>
+        <OrderingAddress>
+            <AddressLine1>Company</AddressLine1>
+            <AddressLine2>Supplier Thailand EUT</AddressLine2>
+            <AddressLine3>944 Rama 4</AddressLine3>
+            <AddressLine4>Bangkok, KrungThep Mahanakorn</AddressLine4>
+            <AddressLine5>10130</AddressLine5>
+            <AddressLine6 />
+            <AddressLine7 />
+            <AddressLine8 />
+            <EmailAddress>kamolnate.man@yupigroup.com</EmailAddress>
+            <Fax />
+            <PartnerName>Supplier Thailand EUT</PartnerName>
+            <PartnerNumber>SP0001</PartnerNumber>
+            <TelephoneNumber />
+        </OrderingAddress>
+        <PurchaseOrderChanges />
+        <PurchaseOrderHeaderSTTextsSet />
+        <PurchaseOrderHeaderTextsSet />
+        <PurchaseHierOrderItems />
+        <PurchaseOrderItems>
+            <PurchaseOrderItemNode>
+                <AcknowledgmentNumber />
+                <AddressLine1>Bangkok</AddressLine1>
+                <AddressLine2 />
+                <AddressLine3 />
+                <AddressLine4 />
+                <AddressLine5 />
+                <AddressLine6 />
+                <AddressLine7 />
+                <AddressLine8 />
+                <BaseUnit />
+                <BaseUnitTechName />
+                <CommodityCode />
+                <ConfirmedQuantity>0.00</ConfirmedQuantity>
+                <Currency>THB</Currency>
+                <CurrencyText>Thailand Baht</CurrencyText>
+                <DeliveryDocumentBySupplier />
+                <DeliveryDocumentItemBySupplier>000000</DeliveryDocumentItemBySupplier>
+                <ExpectedOverallLimitAmount>0.00</ExpectedOverallLimitAmount>
+                <FirstDeliveryDate>2026-12-28T00:00:00</FirstDeliveryDate>
+                <GoodsCountCorrection>false</GoodsCountCorrection>
+                <GoodsReceivedQuantity>500.00</GoodsReceivedQuantity>
+                <HierarchyNumber />
+                <IncotermsClassification />
+                <IncotermsClassificationName />
+                <IncotermsLocation1 />
+                <IncotermsLocation2 />
+                <IncotermsVersion />
+                <IncotermsVersionName />
+                <InternationalArticleNumber />
+                <IntrastatServiceCode />
+                <IsAckRequired>false</IsAckRequired>
+                <IsCompletelyDelivered>X</IsCompletelyDelivered>
+                <IsDeleted />
+                <IsReturnsItem />
+                <ItemDeliveryAddressID>3164</ItemDeliveryAddressID>
+                <ManufacturerMaterial>FYG5021184</ManufacturerMaterial>
+                <Material>FYG5021184</Material>
+                <MaterialGroup>4101</MaterialGroup>
+                <OrdPriceUnitToOrderUnitDnmntr>1</OrdPriceUnitToOrderUnitDnmntr>
+                <OrderItemQtyToBaseQtyDnmntr>1</OrderItemQtyToBaseQtyDnmntr>
+                <OrderItemQtyToBaseQtyNmrtr>1</OrderItemQtyToBaseQtyNmrtr>
+                <OrderPriceUnitToOrderUnitNmrtr>1</OrderPriceUnitToOrderUnitNmrtr>
+                <PerformancePeriodEndDate>0000-00-00T00:00:00</PerformancePeriodEndDate>
+                <PerformancePeriodStartDate>0000-00-00T00:00:00</PerformancePeriodStartDate>
+                <Plant>30TH</Plant>
+                <PriceIsToBePrinted>X</PriceIsToBePrinted>
+                <ProductType>1</ProductType>
+                <PurchaseOrder>4900000005</PurchaseOrder>
+                <PurchaseOrderItem>00010</PurchaseOrderItem>
+                <PurchaseOrderItemCategory>0</PurchaseOrderItemCategory>
+                <PurchaseOrderItemNetAmount>500000.00</PurchaseOrderItemNetAmount>
+                <PurchaseOrderNetPriceAmount>1000.00</PurchaseOrderNetPriceAmount>
+                <PurchaseOrderNetPriceQuantity>1</PurchaseOrderNetPriceQuantity>
+                <PurchaseOrderPriceUnit>MBX</PurchaseOrderPriceUnit>
+                <PurchaseOrderPriceUnitTechName>MBX</PurchaseOrderPriceUnitTechName>
+                <PurchaseOrderPriceUnitText>Master Box</PurchaseOrderPriceUnitText>
+                <PurchaseOrderQty>500.00</PurchaseOrderQty>
+                <PurchaseOrderQuantityUnit>MBX</PurchaseOrderQuantityUnit>
+                <PurchaseOrderQuantityUnitTechName>MBX</PurchaseOrderQuantityUnitTechName>
+                <PurchaseOrderQuantityUnitText>Master Box</PurchaseOrderQuantityUnitText>
+                <PurchaseOutlineAgreement />
+                <PurchaseOutlineAgreementItem>00000</PurchaseOutlineAgreementItem>
+                <PurchasingDocumentItemText>YP MEGA PIZZA MARGHERITA DB 4X9X90 TH1</PurchasingDocumentItemText>
+                <PurchasingInfoRecord />
+                <RevisionLevel />
+                <ScheduledQuantity>500.00</ScheduledQuantity>
+                <ServicePerformer />
+                <ServicePerformerName />
+                <ShippingInstruction />
+                <ShippingInstructionText />
+                <ShippingType />
+                <ShippingTypeDescription />
+                <StorageLocation />
+                <StorageLocationName />
+                <SupplierMaterialNumber />
+                <ThirdPtyOrdProcgExtRefItem />
+                <ThirdPtyOrdProcgExtReference />
+                <ConfigurationItems />
+                <ItemPricingConditionNodeSet>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType>PMP0</ConditionType>
+                        <ConditionTypeName>Manual Gross Price</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Gross Value</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>0.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>0.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Sum Surcharges/Disco</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Net Value</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Net Value 2 (incl. f</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>35000.00</ConditionAmount>
+                        <ConditionBaseValue>0</ConditionBaseValue>
+                        <ConditionBaseValueUnit />
+                        <ConditionBaseValueUnit_I>0</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>0</ConditionQuantity>
+                        <ConditionQuantityUnitTechName />
+                        <ConditionRateValue>0.00</ConditionRateValue>
+                        <ConditionRateValueUnit />
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType>TTX1</ConditionType>
+                        <ConditionTypeName>Tax</ConditionTypeName>
+                        <ContitionQuantityUnit />
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                </ItemPricingConditionNodeSet>
+                <PurchaseOrderItemBatchSet />
+                <PurchaseOrderItemSTTextsSet />
+                <PurchaseOrderItemTextsSet />
+                <PurchaseOrderItemManufacturerNode />
+                <PurchaseOrderItemChanges />
+                <PurchaseOrderScheduleLineNode>
+                    <PurchaseOrderScheduleLineNode>
+                        <Batch />
+                        <DeliveryCategoryTxt>Day</DeliveryCategoryTxt>
+                        <DeliveryDateCategory>1</DeliveryDateCategory>
+                        <DeliveryTime>00:00:00</DeliveryTime>
+                        <Openquantity>0.000</Openquantity>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00010</PurchaseOrderItem>
+                        <PurchaseOrderQuantityUnit>MBX</PurchaseOrderQuantityUnit>
+                        <PurchaseOrderQuantityUnitTechName>MBX</PurchaseOrderQuantityUnitTechName>
+                        <ReminderText />
+                        <ScheduleLine>0001</ScheduleLine>
+                        <ScheduleLineDeliveryDate>2026-12-28T00:00:00</ScheduleLineDeliveryDate>
+                        <ScheduleLineOrderQuantity>500.00</ScheduleLineOrderQuantity>
+                        <PurchaseOrderScheduleLineComponents />
+                    </PurchaseOrderScheduleLineNode>
+                </PurchaseOrderScheduleLineNode>
+            </PurchaseOrderItemNode>
+            <PurchaseOrderItemNode>
+                <AcknowledgmentNumber />
+                <AddressLine1>Bangkok</AddressLine1>
+                <AddressLine2 />
+                <AddressLine3 />
+                <AddressLine4 />
+                <AddressLine5 />
+                <AddressLine6 />
+                <AddressLine7 />
+                <AddressLine8 />
+                <BaseUnit />
+                <BaseUnitTechName />
+                <CommodityCode />
+                <ConfirmedQuantity>0.00</ConfirmedQuantity>
+                <Currency>THB</Currency>
+                <CurrencyText>Thailand Baht</CurrencyText>
+                <DeliveryDocumentBySupplier />
+                <DeliveryDocumentItemBySupplier>000000</DeliveryDocumentItemBySupplier>
+                <ExpectedOverallLimitAmount>0.00</ExpectedOverallLimitAmount>
+                <FirstDeliveryDate>2026-12-28T00:00:00</FirstDeliveryDate>
+                <GoodsCountCorrection>false</GoodsCountCorrection>
+                <GoodsReceivedQuantity>400.00</GoodsReceivedQuantity>
+                <HierarchyNumber />
+                <IncotermsClassification />
+                <IncotermsClassificationName />
+                <IncotermsLocation1 />
+                <IncotermsLocation2 />
+                <IncotermsVersion />
+                <IncotermsVersionName />
+                <InternationalArticleNumber />
+                <IntrastatServiceCode />
+                <IsAckRequired>false</IsAckRequired>
+                <IsCompletelyDelivered />
+                <IsDeleted />
+                <IsReturnsItem />
+                <ItemDeliveryAddressID>3164</ItemDeliveryAddressID>
+                <ManufacturerMaterial>FYG5021172</ManufacturerMaterial>
+                <Material>FYG5021172</Material>
+                <MaterialGroup>4101</MaterialGroup>
+                <OrdPriceUnitToOrderUnitDnmntr>1</OrdPriceUnitToOrderUnitDnmntr>
+                <OrderItemQtyToBaseQtyDnmntr>1</OrderItemQtyToBaseQtyDnmntr>
+                <OrderItemQtyToBaseQtyNmrtr>1</OrderItemQtyToBaseQtyNmrtr>
+                <OrderPriceUnitToOrderUnitNmrtr>1</OrderPriceUnitToOrderUnitNmrtr>
+                <PerformancePeriodEndDate>0000-00-00T00:00:00</PerformancePeriodEndDate>
+                <PerformancePeriodStartDate>0000-00-00T00:00:00</PerformancePeriodStartDate>
+                <Plant>30TH</Plant>
+                <PriceIsToBePrinted>X</PriceIsToBePrinted>
+                <ProductType>1</ProductType>
+                <PurchaseOrder>4900000005</PurchaseOrder>
+                <PurchaseOrderItem>00020</PurchaseOrderItem>
+                <PurchaseOrderItemCategory>0</PurchaseOrderItemCategory>
+                <PurchaseOrderItemNetAmount>500000.00</PurchaseOrderItemNetAmount>
+                <PurchaseOrderNetPriceAmount>1000.00</PurchaseOrderNetPriceAmount>
+                <PurchaseOrderNetPriceQuantity>1</PurchaseOrderNetPriceQuantity>
+                <PurchaseOrderPriceUnit>MBX</PurchaseOrderPriceUnit>
+                <PurchaseOrderPriceUnitTechName>MBX</PurchaseOrderPriceUnitTechName>
+                <PurchaseOrderPriceUnitText>Master Box</PurchaseOrderPriceUnitText>
+                <PurchaseOrderQty>500.00</PurchaseOrderQty>
+                <PurchaseOrderQuantityUnit>MBX</PurchaseOrderQuantityUnit>
+                <PurchaseOrderQuantityUnitTechName>MBX</PurchaseOrderQuantityUnitTechName>
+                <PurchaseOrderQuantityUnitText>Master Box</PurchaseOrderQuantityUnitText>
+                <PurchaseOutlineAgreement />
+                <PurchaseOutlineAgreementItem>00000</PurchaseOutlineAgreementItem>
+                <PurchasingDocumentItemText>YP WATERMELON DB 6X24X30 TH</PurchasingDocumentItemText>
+                <PurchasingInfoRecord />
+                <RevisionLevel />
+                <ScheduledQuantity>500.00</ScheduledQuantity>
+                <ServicePerformer />
+                <ServicePerformerName />
+                <ShippingInstruction />
+                <ShippingInstructionText />
+                <ShippingType />
+                <ShippingTypeDescription />
+                <StorageLocation />
+                <StorageLocationName />
+                <SupplierMaterialNumber />
+                <ThirdPtyOrdProcgExtRefItem />
+                <ThirdPtyOrdProcgExtReference />
+                <ConfigurationItems />
+                <ItemPricingConditionNodeSet>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType>PMP0</ConditionType>
+                        <ConditionTypeName>Manual Gross Price</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Gross Value</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>0.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>0.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Sum Surcharges/Disco</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Net Value</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>500000.00</ConditionAmount>
+                        <ConditionBaseValue>500.000</ConditionBaseValue>
+                        <ConditionBaseValueUnit>MBX</ConditionBaseValueUnit>
+                        <ConditionBaseValueUnit_I>3</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>1</ConditionQuantity>
+                        <ConditionQuantityUnitTechName>MBX</ConditionQuantityUnitTechName>
+                        <ConditionRateValue>1000.00</ConditionRateValue>
+                        <ConditionRateValueUnit>THB</ConditionRateValueUnit>
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType />
+                        <ConditionTypeName>Net Value 2 (incl. f</ConditionTypeName>
+                        <ContitionQuantityUnit>MBX</ContitionQuantityUnit>
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                    <ItemPricingConditionNode>
+                        <ConditionAmount>35000.00</ConditionAmount>
+                        <ConditionBaseValue>0</ConditionBaseValue>
+                        <ConditionBaseValueUnit />
+                        <ConditionBaseValueUnit_I>0</ConditionBaseValueUnit_I>
+                        <ConditionQuantity>0</ConditionQuantity>
+                        <ConditionQuantityUnitTechName />
+                        <ConditionRateValue>0.00</ConditionRateValue>
+                        <ConditionRateValueUnit />
+                        <ConditionRateValueUnit_I>THB</ConditionRateValueUnit_I>
+                        <ConditionType>TTX1</ConditionType>
+                        <ConditionTypeName>Tax</ConditionTypeName>
+                        <ContitionQuantityUnit />
+                        <DocumentCurrency>THB</DocumentCurrency>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                    </ItemPricingConditionNode>
+                </ItemPricingConditionNodeSet>
+                <PurchaseOrderItemBatchSet />
+                <PurchaseOrderItemSTTextsSet />
+                <PurchaseOrderItemTextsSet />
+                <PurchaseOrderItemManufacturerNode />
+                <PurchaseOrderItemChanges />
+                <PurchaseOrderScheduleLineNode>
+                    <PurchaseOrderScheduleLineNode>
+                        <Batch />
+                        <DeliveryCategoryTxt>Day</DeliveryCategoryTxt>
+                        <DeliveryDateCategory>1</DeliveryDateCategory>
+                        <DeliveryTime>00:00:00</DeliveryTime>
+                        <Openquantity>100.000</Openquantity>
+                        <PurchaseOrder>4900000005</PurchaseOrder>
+                        <PurchaseOrderItem>00020</PurchaseOrderItem>
+                        <PurchaseOrderQuantityUnit>MBX</PurchaseOrderQuantityUnit>
+                        <PurchaseOrderQuantityUnitTechName>MBX</PurchaseOrderQuantityUnitTechName>
+                        <ReminderText />
+                        <ScheduleLine>0001</ScheduleLine>
+                        <ScheduleLineDeliveryDate>2026-12-28T00:00:00</ScheduleLineDeliveryDate>
+                        <ScheduleLineOrderQuantity>500.00</ScheduleLineOrderQuantity>
+                        <PurchaseOrderScheduleLineComponents />
+                    </PurchaseOrderScheduleLineNode>
+                </PurchaseOrderScheduleLineNode>
+            </PurchaseOrderItemNode>
+        </PurchaseOrderItems>
+        <PurchaseOrderLimitItems />
+        <PurchasingGroups>
+            <PurchasingGroup>TH1</PurchasingGroup>
+            <PurchasingGroupEmailAddress />
+            <PurchasingGroupFaxNumber />
+            <PurchasingGroupName>Pur. Thailand </PurchasingGroupName>
+            <PurchasingGroupPhoneNumber />
+        </PurchasingGroups>
+        <ShipToParty>
+            <AddressLine1>Bangkok</AddressLine1>
+            <AddressLine2 />
+            <AddressLine3 />
+            <AddressLine4 />
+            <AddressLine5 />
+            <AddressLine6 />
+            <AddressLine7 />
+            <AddressLine8 />
+            <ShipToAddress>0000003164</ShipToAddress>
+        </ShipToParty>
+        <Suppliers>
+            <AddressLine1>Company</AddressLine1>
+            <AddressLine2>Supplier Thailand EUT</AddressLine2>
+            <AddressLine3>944 Rama 4</AddressLine3>
+            <AddressLine4>Bangkok, KrungThep Mahanakorn</AddressLine4>
+            <AddressLine5>10130</AddressLine5>
+            <AddressLine6 />
+            <AddressLine7 />
+            <AddressLine8 />
+            <Supplier>SP0001</Supplier>
+            <SupplierAddressID>0000003327</SupplierAddressID>
+            <SupplierEmailAddress>kamolnate.man@yupigroup.com</SupplierEmailAddress>
+            <SupplierName>Supplier Thailand EUT</SupplierName>
+            <VatRegistration />
+        </Suppliers>
+    </PurchaseOrderNode>
+</Form>
